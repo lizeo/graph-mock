@@ -1,0 +1,72 @@
+{
+    "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#users('user1')/calendar/events",
+    "value": [
+        {
+            "id": "AAMkAGI2TjE0NjY0LTY4ZjEtNGFkZS05YjI5LTRlZjE0NzI0NzI5OABGAAAAAADLQBzF8k9QQ4i7V2M4X0LIBwCYQ0gF8k9QQ4i7V2M4X0LIAAAAAAENAABYQ0gF8k9QQ4i7V2M4X0LIAAAAABDQAAAA=",
+            "createdDateTime": "2023-03-24T09:00:00Z",
+            "lastModifiedDateTime": "2023-03-24T09:00:00Z",
+            "changeKey": "DwAAABYAAABYQ0gF8k9QQ4i7V2M4X0LIAAAAABDQ",
+            "categories": [],
+            "transactionId": null,
+            "originalStartTimeZone": "Europe/Warsaw",
+            "originalEndTimeZone": "Europe/Warsaw",
+            "iCalUId": "040000008200E00074C5B7101A82E00800000000",
+            "reminderMinutesBeforeStart": 15,
+            "isReminderOn": true,
+            "hasAttachments": false,
+            "subject": "Busy period",
+            "bodyPreview": "Busy period",
+            "importance": "normal",
+            "sensitivity": "normal",
+            "isAllDay": false,
+            "isCancelled": false,
+            "isOrganizer": true,
+            "responseRequested": true,
+            "seriesMasterId": null,
+            "showAs": "busy",
+            "type": "singleInstance",
+            "webLink": "https://outlook.live.com/owa/?itemid=AAMkAGI2TjE0NjY0LTY4ZjEtNGFkZS05YjI5LTRlZjE0NzI0NzI5OABGAAAAAADLQBzF8k9QQ4i7V2M4X0LIBwCYQ0gF8k9QQ4i7V2M4X0LIAAAAAAENAABYQ0gF8k9QQ4i7V2M4X0LIAAAAABDQAAAA%3D&exvsurl=1&path=/calendar/item",
+            "onlineMeetingUrl": null,
+            "isOnlineMeeting": false,
+            "onlineMeetingProvider": "unknown",
+            "allowNewTimeProposals": true,
+            "occurrenceId": null,
+            "isDraft": false,
+            "hideAttendees": false,
+            "generatedId": null,
+            "location": {
+                "displayName": "",
+                "locationEmailAddress": "",
+                "locationUri": "",
+                "locationType": "default",
+                "uniqueId": "00000000-0000-0000-0000-000000000000",
+                "uniqueIdType": "private"
+            },
+            "locations": [],
+            "responseStatus": {
+                "response": "organizer",
+                "time": "0001-01-01T00:00:00Z"
+            },
+            "recurrence": null,
+            "attendees": [],
+            "organizer": {
+                "emailAddress": {
+                    "name": "User One",
+                    "address": "user1@example.com"
+                }
+            },
+            "start": {
+                "dateTime": "2026-03-24T09:00:00.0000000",
+                "timeZone": "Europe/Warsaw"
+            },
+            "end": {
+                "dateTime": "2026-03-24T10:00:00.0000000",
+                "timeZone": "Europe/Warsaw"
+            },
+            "body": {
+                "contentType": "text",
+                "content": "Busy period"
+            }
+        }
+    ]
+}

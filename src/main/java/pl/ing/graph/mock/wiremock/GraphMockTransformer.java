@@ -25,11 +25,31 @@ import pl.ing.graph.mock.storage.GraphMockStorage;
 
 public class GraphMockTransformer extends ResponseDefinitionTransformer {
     private final GraphMockStorage storage;
+    private final boolean respondJson;
     private final ObjectMapper mapper = new ObjectMapper();
 
-    public GraphMockTransformer(GraphMockStorage storage) {
+    public GraphMockTransformer(GraphMockStorage storage, boolean respondJson) {
         super();
         this.storage = storage;
+        this.respondJson = respondJson;
+    }
+
+    private String loadResponseFromFile(String fileName) {
+        try {
+            java.io.InputStream is = getClass().getClassLoader().getResourceAsStream("responses/" + fileName);
+            if (is != null) {
+                java.io.ByteArrayOutputStream baos = new java.io.ByteArrayOutputStream();
+                byte[] buffer = new byte[1024];
+                int length;
+                while ((length = is.read(buffer)) != -1) {
+                    baos.write(buffer, 0, length);
+                }
+                return new String(baos.toByteArray(), java.nio.charset.StandardCharsets.UTF_8);
+            }
+        } catch (Exception e) {
+            // ignore
+        }
+        return null;
     }
 
     @Override
@@ -92,9 +112,13 @@ public class GraphMockTransformer extends ResponseDefinitionTransformer {
         if (headerVal != null && !headerVal.isBlank()) {
             return headerVal;
         }
-        String q = request.queryParameter("requestId").firstValue();
-        if (q != null && !q.isBlank()) {
-            return q;
+        try {
+            String q = request.queryParameter("requestId").firstValue();
+            if (q != null && !q.isBlank()) {
+                return q;
+            }
+        } catch (IllegalStateException e) {
+            // No requestId query param
         }
         return null;
     }
@@ -117,6 +141,12 @@ public class GraphMockTransformer extends ResponseDefinitionTransformer {
     }
 
     private ResponseDefinition handleGetEvents(String userId, String query) {
+        if (respondJson) {
+            String json = loadResponseFromFile("getEvents.json");
+            if (json != null) {
+                return ResponseDefinitionBuilder.responseDefinition().withStatus(200).withHeader("Content-Type", "application/json").withBody(json).build();
+            }
+        }
         try {
             if (!storage.getUser(userId).isPresent()) {
                 return notFound("User not found");
@@ -155,6 +185,12 @@ public class GraphMockTransformer extends ResponseDefinitionTransformer {
     }
 
     private ResponseDefinition handleGetEventById(String userId, String eventId) {
+        if (respondJson) {
+            String json = loadResponseFromFile("getEventById.json");
+            if (json != null) {
+                return ResponseDefinitionBuilder.responseDefinition().withStatus(200).withHeader("Content-Type", "application/json").withBody(json).build();
+            }
+        }
         if (!storage.getUser(userId).isPresent()) {
             return notFound("User not found");
         }
@@ -171,6 +207,12 @@ public class GraphMockTransformer extends ResponseDefinitionTransformer {
     }
 
     private ResponseDefinition handleGetCalendarView(String userId, String query) {
+        if (respondJson) {
+            String json = loadResponseFromFile("getCalendarView.json");
+            if (json != null) {
+                return ResponseDefinitionBuilder.responseDefinition().withStatus(200).withHeader("Content-Type", "application/json").withBody(json).build();
+            }
+        }
         if (!storage.getUser(userId).isPresent()) {
             return notFound("User not found");
         }
@@ -206,6 +248,12 @@ public class GraphMockTransformer extends ResponseDefinitionTransformer {
     }
 
     private ResponseDefinition handleGetCalendar(String userId) {
+        if (respondJson) {
+            String json = loadResponseFromFile("getCalendar.json");
+            if (json != null) {
+                return ResponseDefinitionBuilder.responseDefinition().withStatus(200).withHeader("Content-Type", "application/json").withBody(json).build();
+            }
+        }
         try {
         Optional<UserProfile> user = storage.getUser(userId);
         if (user.isEmpty()) {
@@ -238,6 +286,12 @@ public class GraphMockTransformer extends ResponseDefinitionTransformer {
     }
 
     private ResponseDefinition handleCreateEvent(String userId, String body) {
+        if (respondJson) {
+            String json = loadResponseFromFile("createEvent.json");
+            if (json != null) {
+                return ResponseDefinitionBuilder.responseDefinition().withStatus(201).withHeader("Content-Type", "application/json").withBody(json).build();
+            }
+        }
         try {
         if (body == null || body.isBlank()) {
             return error(400, "Missing body");
@@ -273,6 +327,12 @@ public class GraphMockTransformer extends ResponseDefinitionTransformer {
     }
 
     private ResponseDefinition handleGetSchedule(String body) {
+        if (respondJson) {
+            String json = loadResponseFromFile("getSchedule.json");
+            if (json != null) {
+                return ResponseDefinitionBuilder.responseDefinition().withStatus(200).withHeader("Content-Type", "application/json").withBody(json).build();
+            }
+        }
         try {
         if (body == null || body.isBlank()) {
             return error(400, "Missing body");
@@ -320,6 +380,12 @@ public class GraphMockTransformer extends ResponseDefinitionTransformer {
     }
 
     private ResponseDefinition handleDeleteEvent(String userId, String eventId) {
+        if (respondJson) {
+            String json = loadResponseFromFile("deleteEvent.json");
+            if (json != null) {
+                return ResponseDefinitionBuilder.responseDefinition().withStatus(204).withBody(json).build();
+            }
+        }
         try {
         if (storage.getUser(userId).isEmpty()) {
             return notFound("User not found");

@@ -1,0 +1,29 @@
+{
+    "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#users('user1')/calendar",
+    "id": "AAMkAGI2TjE0NjY0LTY4ZjEtNGFkZS05YjI5LTRlZjE0NzI0NzI5OABGAAAAAADLQBzF8k9QQ4i7V2M4X0LIBwCYQ0gF8k9QQ4i7V2M4X0LIAAAAAAENAABYQ0gF8k9QQ4i7V2M4X0LIAAAAABDQAAAA=",
+    "name": "Calendar",
+    "color": "auto",
+    "changeKey": "DwAAABYAAABYQ0gF8k9QQ4i7V2M4X0LIAAAAABDQ",
+    "canShare": true,
+    "canViewPrivateItems": false,
+    "isDefaultCalendar": true,
+    "isTallyingResponses": true,
+    "owner": {
+        "name": "User One",
+        "address": "user1@example.com"
+    },
+    "workingHours": {
+        "daysOfWeek": [
+            "monday",
+            "tuesday",
+            "wednesday",
+            "thursday",
+            "friday"
+        ],
+        "startTime": "08:00:00",
+        "endTime": "16:00:00",
+        "timeZone": {
+            "name": "Europe/Warsaw"
+        }
+    }
+}
